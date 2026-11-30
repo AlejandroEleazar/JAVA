@@ -67,7 +67,7 @@ public class Ejercicio2_10 {
             return num;
         }
     }
-
+    
     /**
      * Comprueba que el valor esta dentro del rango establecido.
      * 
