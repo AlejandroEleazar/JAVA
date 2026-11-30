@@ -75,7 +75,7 @@ public class Ejercicio2_12_2 {
 
         int maxDays = Month.of(month).maxLength(); //Devuelve el número de días de cada mes
 
-        if (month == 2) {
+        if (month == Month.FEBRUARY.getValue()) {
             maxDays -=1;
         }
 
