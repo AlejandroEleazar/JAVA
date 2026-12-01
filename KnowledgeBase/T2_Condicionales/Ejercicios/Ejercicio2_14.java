@@ -18,7 +18,9 @@ public class Ejercicio2_14 {
     
     public static void main(String[] args) {
     
+        //Try-with-resources: Cierra el Scanner automaticamente al finalizar.
         try (Scanner sc = new Scanner(System.in)) {
+            
             int year = readNumber(sc, "año", 0);  
             int month = readNumber(sc, "mes", 0);
             int day = readNumber(sc, "día", month);
@@ -35,11 +37,12 @@ public class Ejercicio2_14 {
     }
 
     /**
+     * Lee y valida un número entero introducido por el usuario.
      * 
-     * @param sc
-     * @param field
-     * @param month
-     * @return
+     * @param sc Objeto Scanner utilizado para leer la entrada por teclado.
+     * @param field Indica si el número solicitado corresponde año, mes o día.
+     * @param month Número del mes utilizado para validar el día introducido.
+     * @return El número entero introducido por el usuario.
      */
     private static int readNumber(Scanner sc, String field, int month){
 
@@ -58,15 +61,15 @@ public class Ejercicio2_14 {
 
             int value = sc.nextInt();
 
-            if (field == "año") {
+            if (field.equals("año")) {
                 return value;
             }
 
-            if (field == "mes" && value >= 1 && value <= 12) {
+            if (field.equals("mes") && value >= 1 && value <= 12) {
                 return value;
             }
 
-            if (field == "día" && value >= 1 && value <= Month.of(month).maxLength()) {
+            if (field.equals("día") && value >= 1 && value <= Month.of(month).maxLength()) {
                 return value;
             }
            
@@ -76,14 +79,13 @@ public class Ejercicio2_14 {
     }
 
     /**
+     * Devuelve una fecha con el formato "dd-MM-yyyy".
      * 
-     * @param date
-     * @return
+     * @param date Fecha que se desea formatear.
+     * @return Fecha convertida a una cadena con el formato indicado.
      */
    private static String dayFormatter (LocalDate date){
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd-MM-yyyy");
         return date.format(formatter);
    } 
-
-
 }
