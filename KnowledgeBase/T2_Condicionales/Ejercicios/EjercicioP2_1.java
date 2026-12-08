@@ -14,4 +14,13 @@ package libro.KnowledgeBase.T2_Condicionales.Ejercicios;
  */
 public class EjercicioP2_1 {
     
+    private static final char[] letter = {
+        'T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F',
+        'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S',
+        'Q', 'V', 'H', 'L', 'C', 'K', 'E'
+    };
+
+    public static void main(String[] args) {
+        
+    }
 }
