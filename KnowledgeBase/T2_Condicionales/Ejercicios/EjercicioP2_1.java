@@ -12,33 +12,43 @@ import java.util.Scanner;
  *  
  * Diseñar una aplicación en la que, dado un número de DNI, calcule la letra que le corresponde.
  * 
+ * @author ADRR
+ * @version 1.0
  */
 public class EjercicioP2_1 {
     
-    private static final char[] letter = {
+    private static final char[] LETTERS = {
         'T', 'R', 'W', 'A', 'G', 'M', 'Y', 'F',
         'P', 'D', 'X', 'B', 'N', 'J', 'Z', 'S',
         'Q', 'V', 'H', 'L', 'C', 'K', 'E'
     };
 
-    private static final int MAX_VALUE = 8;
+    private static final int DNI_LENGTH = 8;
+    private static final int MODULO = 23;
 
     public static void main(String[] args) {
         
+        //Try-With-Resources: Cierra el objeto Scanner automaticamente al finalizar el programa.
         try (Scanner sc = new Scanner(System.in)) {
             
             int dni = readDNI(sc);
-            int rest = calculateValueDni(dni);
+            char letter = calculateLetter(dni);
 
             System.out.printf(
                 "La letra que corresponde al número del DNI %s es: %c",
                 dni,
-                letter[rest]
+                letter
             );
         }
 
     }
 
+    /**
+     * Lee y valida la entrada  por teclado de un número entero.
+     * 
+     * @param sc Objeto Scanner para leer la entrada por teclado.
+     * @return El número entero del DNI validado.
+     */
     private static int readDNI(Scanner sc){
         while (true) {
 
@@ -53,17 +63,22 @@ public class EjercicioP2_1 {
             int dniNumber = sc.nextInt();
             String dni = String.valueOf(dniNumber);
 
-            if (dni.length() == MAX_VALUE) {
+            if (dni.length() == DNI_LENGTH) {
                 return dniNumber;
             }
 
             System.out.println("ERROR: DNI no valido.");
-            
         }
     }
 
-    private static int calculateValueDni(int dni){
-       return dni % 23;
+    /**
+     * Calcula la letra correspondiente al DNI.
+     * 
+     * @param dni Número de DNI.
+     * @return Letra correspondiente al DNI.
+     */
+    private static char calculateLetter(int dni){
+       return LETTERS[dni % MODULO];
     }
 
 }
