@@ -1,5 +1,6 @@
 package libro.KnowledgeBase.T2_Condicionales.Ejercicios;
 
+import java.util.Scanner;
 
 /**
  * 
@@ -20,7 +21,49 @@ public class EjercicioP2_1 {
         'Q', 'V', 'H', 'L', 'C', 'K', 'E'
     };
 
+    private static final int MAX_VALUE = 8;
+
     public static void main(String[] args) {
         
+        try (Scanner sc = new Scanner(System.in)) {
+            
+            int dni = readDNI(sc);
+            int rest = calculateValueDni(dni);
+
+            System.out.printf(
+                "La letra que corresponde al número del DNI %s es: %c",
+                dni,
+                letter[rest]
+            );
+        }
+
     }
+
+    private static int readDNI(Scanner sc){
+        while (true) {
+
+            System.out.print("Introduce tu número del DNI para calcular la letra: ");
+
+            if (!sc.hasNextInt()) {
+                System.out.println("ERROR: Introduce un número valido de DNI");
+                sc.next();
+                continue;
+            }
+
+            int dniNumber = sc.nextInt();
+            String dni = String.valueOf(dniNumber);
+
+            if (dni.length() == MAX_VALUE) {
+                return dniNumber;
+            }
+
+            System.out.println("ERROR: DNI no valido.");
+            
+        }
+    }
+
+    private static int calculateValueDni(int dni){
+       return dni % 23;
+    }
+
 }
